@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+/.checkpoints/
+/proofs/
+/reference/*
+!/reference/blue-boss.jpg
+!/reference/mob-boss.jpg

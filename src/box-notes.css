@@ -1,0 +1,29 @@
+#boxNotes{
+  position:fixed;inset:0;pointer-events:none;color:#302e2a;
+  --accent:#b93c28;--on:#fffdf9;
+}
+#boxNotes.nightMode{color:#f6f3eb;--accent:#ff9873;--on:#17161a}
+#boxNotes.nightMode .onPaper{color:#302e2a;--accent:#b93c28;--on:#fffdf9}
+#boxNotes svg{width:100%;height:100%}
+#boxNotes path{stroke:currentColor;opacity:.69;stroke-width:1.25;fill:none;stroke-linejoin:round}
+#boxNotes circle{fill:currentColor;stroke:var(--on);stroke-width:.85}
+#boxNotes .picked,#boxNotes.nightMode .onPaper.picked{color:var(--accent)}
+#boxNotes span{position:absolute;transform:translateY(-50%);font-size:clamp(12px,1.33vw,22px);font-weight:500}
+#boxNotes span:nth-of-type(odd){right:79%;text-align:right}
+#boxNotes span:nth-of-type(even){left:79%}
+#art.holding+#boxNotes{opacity:.28}
+#art.boxStudy{cursor:move}
+#art.boxStudy.canGrab{cursor:pointer}
+#art.boxStudy.holding{cursor:grabbing}
+#art.boxStudy.lifting{cursor:crosshair}
+/* Leave room for the right column of callouts below the open controls. */
+body:has(#boxNotes:not([hidden])) .lil-gui.root.autoPlace{
+  max-height:min(66dvh,100dvh - 124px)
+}
+@media(max-width:880px),(pointer:coarse) and (max-width:990px){
+  body:has(#boxNotes:not([hidden])) .lil-gui.root.autoPlace{max-height:min(66dvh - 46px,100dvh - 170px)}
+}
+@media(max-aspect-ratio:1){
+  body:has(#boxNotes:not([hidden])) .lil-gui.root.autoPlace{max-height:max(78px,50dvh - 30vw - 98px)}
+  #boxNotes span:nth-of-type(n){right:auto;text-align:center;transform:translate(-50%,-50%);width:32%}
+}
